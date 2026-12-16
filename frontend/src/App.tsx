@@ -235,8 +235,8 @@ export function App() {
           <AdSlot
             enabled={Boolean(adsConfig?.enabled)}
             desktopHtml={adsConfig?.sidebar_banner_html}
-            fallbackWidth={180}
-            fallbackHeight={250}
+            fallbackWidth={160}
+            fallbackHeight={600}
             label="Partner"
             compact
           />
@@ -332,8 +332,8 @@ export function App() {
                 <AdSlot
                   enabled={Boolean(adsConfig?.enabled)}
                   desktopHtml={adsConfig?.mid_content_banner_html}
-                  fallbackWidth={728}
-                  fallbackHeight={90}
+                  fallbackWidth={300}
+                  fallbackHeight={250}
                   label="Sponsored"
                 />
               </div>
@@ -505,9 +505,9 @@ export function App() {
                   />
                   <AdSlot
                     enabled={Boolean(adsConfig?.enabled)}
-                    desktopHtml={adsConfig?.in_feed_native_html || adsConfig?.mid_content_banner_html}
-                    fallbackWidth={728}
-                    fallbackHeight={120}
+                    desktopHtml={adsConfig?.mid_content_banner_html || adsConfig?.in_feed_native_html}
+                    fallbackWidth={300}
+                    fallbackHeight={250}
                     label="Sponsored"
                   />
                 </div>

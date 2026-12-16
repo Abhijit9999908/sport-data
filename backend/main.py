@@ -536,17 +536,86 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
 
 DEFAULT_AD_UNITS: Dict[str, Any] = {
     "enabled": True,
-    "head_verification_html": "",
-    "global_scripts_html": "",
-    "top_banner_desktop_html": "",
-    "top_banner_mobile_html": "",
-    "sidebar_banner_html": "",
-    "in_feed_native_html": "",
-    "mid_content_banner_html": "",
-    "bottom_banner_desktop_html": "",
-    "bottom_banner_mobile_html": "",
-    "smartlink_url": "",
-    "smartlink_label": "",
+    "head_verification_html": '<script data-cfasync="false" src="https://capitalhospitals.org/1/e4ba51acbd55e51324a8a693a51161fa"></script>',
+    "global_scripts_html": '<script data-cfasync="false" src="https://czernik.org/14/ecb8dd1129b60bddf2b495989586c520"></script>',
+    "top_banner_desktop_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : 'a8324dea9e0c155f424e3c6535267493',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 90,\n"
+        "    'width' : 728,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/a8324dea9e0c155f424e3c6535267493"></script>'
+    ),
+    "top_banner_mobile_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : 'bbea989faea8026c1957f9d8cfa38411',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 50,\n"
+        "    'width' : 320,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/bbea989faea8026c1957f9d8cfa38411"></script>'
+    ),
+    "sidebar_banner_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : '0fa734d8561b23a16d5fe7a337d63054',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 600,\n"
+        "    'width' : 160,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/0fa734d8561b23a16d5fe7a337d63054"></script>'
+    ),
+    "in_feed_native_html": (
+        '<div id="container-b4c95fd6ab85e9592fcc91b6c9c717f7"></div>\n'
+        '<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b4c95fd6ab85e9592fcc91b6c9c717f7"></script>'
+    ),
+    "mid_content_banner_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : 'e71cf09d8fb9f56445e7be61dd9763f5',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 250,\n"
+        "    'width' : 300,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/e71cf09d8fb9f56445e7be61dd9763f5"></script>'
+    ),
+    "bottom_banner_desktop_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : '2794f161f7be0ecf647570fb2bfad804',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 60,\n"
+        "    'width' : 468,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/2794f161f7be0ecf647570fb2bfad804"></script>'
+    ),
+    "bottom_banner_mobile_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : 'bbea989faea8026c1957f9d8cfa38411',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 50,\n"
+        "    'width' : 320,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/bbea989faea8026c1957f9d8cfa38411"></script>'
+    ),
+    "smartlink_url": "https://budgetezy.org/4/64de7d707bc5818c22f9c7de7739e9b4",
+    "smartlink_label": "Featured Partner Sports Offer & Promotions",
     "custom_floating_html": "",
     "ads_txt_content": "",
 }
@@ -560,6 +629,16 @@ def _require_admin(request: Optional[Request]) -> None:
         raise HTTPException(status_code=401, detail="Admin password required (set X-Admin-Password).")
 
 
+def _merge_non_empty_ads(target: Dict[str, Any], incoming: Dict[str, Any]) -> None:
+    for k, v in incoming.items():
+        if k not in DEFAULT_AD_UNITS:
+            continue
+        if k == "enabled":
+            target[k] = bool(v)
+        elif isinstance(v, str) and v.strip():
+            target[k] = v
+
+
 def _load_ad_units() -> Dict[str, Any]:
     merged = dict(DEFAULT_AD_UNITS)
     env_raw = os.getenv("AD_UNITS_JSON", "").strip()
@@ -567,7 +646,7 @@ def _load_ad_units() -> Dict[str, Any]:
         try:
             parsed = json.loads(env_raw)
             if isinstance(parsed, dict):
-                merged.update({k: v for k, v in parsed.items() if k in DEFAULT_AD_UNITS})
+                _merge_non_empty_ads(merged, parsed)
         except Exception:
             pass
     with get_conn() as conn:
@@ -576,7 +655,7 @@ def _load_ad_units() -> Dict[str, Any]:
             try:
                 db_cfg = json.loads(row["value"])
                 if isinstance(db_cfg, dict):
-                    merged.update({k: v for k, v in db_cfg.items() if k in DEFAULT_AD_UNITS})
+                    _merge_non_empty_ads(merged, db_cfg)
             except Exception:
                 pass
     env_ads_txt = os.getenv("ADS_TXT", "").strip()
@@ -2211,6 +2290,9 @@ if DIST_DIR.exists():
         cfg = _load_ad_units()
         if cfg.get("enabled"):
             head_inject = str(cfg.get("head_verification_html") or "").strip()
+            body_inject = str(cfg.get("global_scripts_html") or "").strip()
             if head_inject:
                 html = html.replace("<!-- HEAD_AD_VERIFICATION -->", head_inject)
+            if body_inject:
+                html = html.replace("<!-- BODY_AD_GLOBAL -->", body_inject)
         return HTMLResponse(content=html)

@@ -19,6 +19,16 @@ export interface AdUnitsConfig {
   admin_protected?: boolean;
 }
 
+// Global promise queue prevents `window.atOptions` collisions across multiple concurrent banner slots
+let adExecutionQueue: Promise<void> = Promise.resolve();
+
+function enqueueAdTask(task: () => Promise<void>): void {
+  adExecutionQueue = adExecutionQueue
+    .catch(() => {})
+    .then(() => task())
+    .catch(() => {});
+}
+
 function useIsMobile(): boolean {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false
@@ -34,39 +44,69 @@ function useIsMobile(): boolean {
   return isMobile;
 }
 
-function appendExecutableHtml(container: HTMLElement, rawHtml: string): void {
+function loadScriptSequentially(parent: HTMLElement, oldScript: HTMLScriptElement): Promise<void> {
+  return new Promise((resolve) => {
+    const fresh = document.createElement("script");
+    for (const attr of Array.from(oldScript.attributes)) {
+      fresh.setAttribute(attr.name, attr.value);
+    }
+    if (oldScript.textContent) {
+      fresh.textContent = oldScript.textContent;
+    }
+
+    if (fresh.src) {
+      let settled = false;
+      const done = () => {
+        if (!settled) {
+          settled = true;
+          resolve();
+        }
+      };
+      fresh.onload = done;
+      fresh.onerror = done;
+      setTimeout(done, 4000);
+      parent.appendChild(fresh);
+    } else {
+      parent.appendChild(fresh);
+      resolve();
+    }
+  });
+}
+
+async function mountExecutableHtml(
+  container: HTMLElement,
+  rawHtml: string,
+  skipExistingSrc = false
+): Promise<void> {
   container.innerHTML = "";
   const tpl = document.createElement("template");
   tpl.innerHTML = rawHtml;
   const nodes = Array.from(tpl.content.childNodes);
 
+  const scripts: HTMLScriptElement[] = [];
+
+  // Mount DOM containers (like Native Banner's <div id="container-...">) FIRST so scripts always find them
   for (const node of nodes) {
     if (node.nodeName.toLowerCase() === "script") {
-      const oldScript = node as HTMLScriptElement;
-      const fresh = document.createElement("script");
-      for (const attr of Array.from(oldScript.attributes)) {
-        fresh.setAttribute(attr.name, attr.value);
-      }
-      if (oldScript.textContent) {
-        fresh.textContent = oldScript.textContent;
-      }
-      container.appendChild(fresh);
+      scripts.push(node as HTMLScriptElement);
     } else {
       const clone = node.cloneNode(true) as HTMLElement;
-      container.appendChild(clone);
       if (clone.querySelectorAll) {
         for (const innerScript of Array.from(clone.querySelectorAll("script"))) {
-          const fresh = document.createElement("script");
-          for (const attr of Array.from(innerScript.attributes)) {
-            fresh.setAttribute(attr.name, attr.value);
-          }
-          if (innerScript.textContent) {
-            fresh.textContent = innerScript.textContent;
-          }
-          innerScript.parentNode?.replaceChild(fresh, innerScript);
+          scripts.push(innerScript);
+          innerScript.remove();
         }
       }
+      container.appendChild(clone);
     }
+  }
+
+  for (const sc of scripts) {
+    const src = sc.getAttribute("src");
+    if (skipExistingSrc && src && document.querySelector(`script[src="${src}"]`)) {
+      continue;
+    }
+    await loadScriptSequentially(container, sc);
   }
 
   if (rawHtml.includes("adsbygoogle")) {
@@ -74,7 +114,7 @@ function appendExecutableHtml(container: HTMLElement, rawHtml: string): void {
       const w = window as any;
       (w.adsbygoogle = w.adsbygoogle || []).push({});
     } catch {
-      // AdSense script not loaded yet
+      // AdSense script not ready yet
     }
   }
 }
@@ -89,8 +129,26 @@ function detectBannerSize(html: string, fallbackW: number, fallbackH: number): {
 }
 
 export const GlobalAdScriptsInjector: React.FC<{ ads?: AdUnitsConfig | null }> = ({ ads }) => {
+  const injectedHeadRef = useRef<string>("");
   const injectedGlobalRef = useRef<string>("");
   const injectedCustomRef = useRef<string>("");
+
+  useEffect(() => {
+    if (!ads?.enabled) return;
+    const headHtml = (ads.head_verification_html || "").trim();
+    if (!headHtml || injectedHeadRef.current === headHtml) return;
+    injectedHeadRef.current = headHtml;
+
+    const host = document.createElement("div");
+    host.setAttribute("data-sportdata-head-ads", "1");
+    document.head.appendChild(host);
+    enqueueAdTask(() => mountExecutableHtml(host, headHtml, true));
+
+    return () => {
+      host.remove();
+      injectedHeadRef.current = "";
+    };
+  }, [ads?.enabled, ads?.head_verification_html]);
 
   useEffect(() => {
     if (!ads?.enabled) return;
@@ -101,7 +159,7 @@ export const GlobalAdScriptsInjector: React.FC<{ ads?: AdUnitsConfig | null }> =
     const host = document.createElement("div");
     host.setAttribute("data-sportdata-global-ads", "1");
     document.body.appendChild(host);
-    appendExecutableHtml(host, combined);
+    enqueueAdTask(() => mountExecutableHtml(host, combined, true));
 
     return () => {
       host.remove();
@@ -118,7 +176,7 @@ export const GlobalAdScriptsInjector: React.FC<{ ads?: AdUnitsConfig | null }> =
     const host = document.createElement("div");
     host.setAttribute("data-sportdata-custom-ads", "1");
     document.body.appendChild(host);
-    appendExecutableHtml(host, custom);
+    enqueueAdTask(() => mountExecutableHtml(host, custom, true));
 
     return () => {
       host.remove();
@@ -147,7 +205,7 @@ export const AdSlot: React.FC<{
   compact = false,
 }) => {
   const isMobile = useIsMobile();
-  const inlineRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const activeHtml = useMemo(() => {
     if (!enabled) return "";
@@ -156,27 +214,26 @@ export const AdSlot: React.FC<{
     return (isMobile ? m || d : d || m).trim();
   }, [enabled, desktopHtml, mobileHtml, isMobile]);
 
-  const useIsolatedFrame = useMemo(() => {
-    if (!activeHtml) return false;
-    return /\batOptions\b|document\.write|<iframe\b/i.test(activeHtml);
-  }, [activeHtml]);
-
   const dims = useMemo(
     () => detectBannerSize(activeHtml, isMobile ? Math.min(fallbackWidth, 320) : fallbackWidth, fallbackHeight),
     [activeHtml, isMobile, fallbackWidth, fallbackHeight]
   );
 
   useEffect(() => {
-    if (!activeHtml || useIsolatedFrame || !inlineRef.current) return;
-    appendExecutableHtml(inlineRef.current, activeHtml);
+    if (!activeHtml || !containerRef.current) return;
+    const el = containerRef.current;
+    let cancelled = false;
+    enqueueAdTask(async () => {
+      if (cancelled) return;
+      await mountExecutableHtml(el, activeHtml, false);
+    });
     return () => {
-      if (inlineRef.current) inlineRef.current.innerHTML = "";
+      cancelled = true;
+      el.innerHTML = "";
     };
-  }, [activeHtml, useIsolatedFrame]);
+  }, [activeHtml]);
 
   if (!activeHtml) return null;
-
-  const srcDoc = `<!doctype html><html><head><meta charset="utf-8"/><style>html,body{margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;overflow:hidden;}</style></head><body>${activeHtml}</body></html>`;
 
   return (
     <div
@@ -204,36 +261,18 @@ export const AdSlot: React.FC<{
       >
         {label}
       </div>
-      {useIsolatedFrame ? (
-        <div style={{ width: "100%", display: "flex", justifyContent: "center", overflowX: "auto" }}>
-          <iframe
-            title={`ad-unit-${dims.width}x${dims.height}`}
-            srcDoc={srcDoc}
-            style={{
-              width: `${dims.width}px`,
-              maxWidth: "100%",
-              height: `${dims.height}px`,
-              border: "none",
-              background: "transparent",
-              display: "block",
-            }}
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-forms"
-            loading="lazy"
-          />
-        </div>
-      ) : (
-        <div
-          ref={inlineRef}
-          style={{
-            width: "100%",
-            minHeight: `${Math.min(dims.height, 120)}px`,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            flexWrap: "wrap",
-          }}
-        />
-      )}
+      <div
+        ref={containerRef}
+        style={{
+          width: "100%",
+          minHeight: `${Math.min(dims.height, 90)}px`,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexWrap: "wrap",
+          overflowX: "auto",
+        }}
+      />
     </div>
   );
 };
