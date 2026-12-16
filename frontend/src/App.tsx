@@ -65,12 +65,12 @@ export function App() {
     }
   };
 
-  const loadData = async () => {
+  const loadData = async (bumpSignal = true) => {
     setRefreshing(true);
     try {
       const ov = await apiGet<any>("/api/overview");
       setOverview(ov);
-      setRefreshSignal((s) => s + 1);
+      if (bumpSignal) setRefreshSignal((s) => s + 1);
       setLastSyncTime(new Date().toLocaleTimeString());
     } catch (err) {
       console.error("Failed loading Sport Data:", err);
@@ -80,7 +80,7 @@ export function App() {
   };
 
   useEffect(() => {
-    loadData();
+    loadData(false);
     loadAds();
   }, []);
 
@@ -133,7 +133,7 @@ export function App() {
 
   const settleSignal = async (id: string, status: string) => {
     await apiPost(`/api/signals/${id}/settle`, { status });
-    loadData();
+    loadData(true);
   };
 
   const switchTab = (nextTab: TabId) => {
@@ -293,7 +293,7 @@ export function App() {
             </span>
           </div>
 
-          <button className="obs-btn obs-btn-ghost" onClick={loadData} disabled={refreshing}>
+          <button className="obs-btn obs-btn-ghost" onClick={() => loadData(true)} disabled={refreshing}>
             <RefreshCw size={14} color="#34d399" className={refreshing ? "spin-icon" : ""} />{" "}
             {refreshing ? "Refreshing..." : "Refresh All Data"}
           </button>
@@ -326,7 +326,7 @@ export function App() {
                 target={researchTarget.target}
                 backLabel={researchTarget.returnTab === "home" ? "Back to Home" : "Back to Markets"}
                 onBack={() => setResearchTarget(null)}
-                onSignalSaved={loadData}
+                onSignalSaved={() => loadData(true)}
               />
               <div style={{ marginTop: "16px" }}>
                 <AdSlot
@@ -483,14 +483,14 @@ export function App() {
               </div>
             )}
 
-              {tab === "check" && <CheckBetPanel onSignalSaved={loadData} />}
+              {tab === "check" && <CheckBetPanel onSignalSaved={() => loadData(true)} />}
               {tab === "predictor" && <FastEventPredictorPanel />}
               {tab === "replay" && <RealMatchReplayPanel archiveMatches={overview?.archive_matches || []} />}
               {tab === "connections" && (
                 <ConnectionsPanel
                   providerStatus={overview?.provider_status || []}
                   onSynced={() => {
-                    loadData();
+                    loadData(true);
                     loadAds();
                   }}
                 />

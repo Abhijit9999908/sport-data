@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import asynccontextmanager
 import json
 import os
 import re
@@ -12,6 +13,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -62,8 +64,30 @@ from backend.engine.cricket_sim import (
 
 init_db()
 
-app = FastAPI(title="Sport Data API", version="2.1.0")
 
+@asynccontextmanager
+async def _app_lifespan(_app: FastAPI):
+    async def _warm_startup() -> None:
+        await asyncio.sleep(0.5)
+        try:
+            await asyncio.gather(
+                get_overview(),
+                get_home_top_picks(),
+                return_exceptions=True,
+            )
+        except Exception:
+            pass
+
+    warm_task = asyncio.create_task(_warm_startup())
+    try:
+        yield
+    finally:
+        warm_task.cancel()
+
+
+app = FastAPI(title="Sport Data API", version="2.2.0", lifespan=_app_lifespan)
+
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -536,8 +560,8 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
 
 DEFAULT_AD_UNITS: Dict[str, Any] = {
     "enabled": True,
-    "head_verification_html": '<script data-cfasync="false" src="https://capitalhospitals.org/1/e4ba51acbd55e51324a8a693a51161fa"></script>',
-    "global_scripts_html": '<script data-cfasync="false" src="https://czernik.org/14/ecb8dd1129b60bddf2b495989586c520"></script>',
+    "head_verification_html": '<script defer data-cfasync="false" src="https://capitalhospitals.org/1/e4ba51acbd55e51324a8a693a51161fa"></script>',
+    "global_scripts_html": '<script defer data-cfasync="false" src="https://czernik.org/14/ecb8dd1129b60bddf2b495989586c520"></script>',
     "top_banner_desktop_html": (
         "<script>\n"
         "  atOptions = {\n"
@@ -699,16 +723,21 @@ def health() -> Dict[str, Any]:
 async def get_overview() -> Dict[str, Any]:
     """Return 100% real live scores, real Polymarket cricket markets, real Cricsheet archive stats, and user signals."""
     keys = _load_api_keys()
-    live_bundle = await fetch_all_real_odds_and_scores(keys)
-    pm_markets = live_bundle["polymarket_cricket"].get("markets", [])
-    _record_real_polymarket_ticks(pm_markets)
+    live_bundle = _cache_get("api:overview_bundle", ttl_s=20.0)
+    if live_bundle is None:
+        live_bundle = await fetch_all_real_odds_and_scores(keys)
+        _cache_set("api:overview_bundle", live_bundle)
+        pm_markets = live_bundle["polymarket_cricket"].get("markets", [])
+        _record_real_polymarket_ticks(pm_markets)
 
     with get_conn() as conn:
-        matches = [dict(r) for r in conn.execute("SELECT * FROM matches").fetchall()]
-        for m in matches:
-            m["state"] = json.loads(m.pop("state_json"))
-        matches.sort(key=lambda m: str(m["state"].get("date") or m.get("start_time") or ""), reverse=True)
-        matches = matches[:30]
+        matches = _cache_get("api:overview_matches", ttl_s=60.0)
+        if matches is None:
+            raw_m = [dict(r) for r in conn.execute("SELECT * FROM matches").fetchall()]
+            for m in raw_m:
+                m["state"] = json.loads(m.pop("state_json"))
+            raw_m.sort(key=lambda m: str(m["state"].get("date") or m.get("start_time") or ""), reverse=True)
+            matches = _cache_set("api:overview_matches", raw_m[:30])
 
         ticks = [
             dict(r)
@@ -1416,9 +1445,13 @@ async def search_stake_endpoint(q: str = "") -> Dict[str, Any]:
 async def get_home_top_picks() -> Dict[str, Any]:
     """
     Scan all live/upcoming Stake, Polymarket, and Cricbuzz/Cricsheet markets using deep research
-    (Cricsheet empirical hit-rate + recency decay, Weibull survival, 8,000-path MC, Open-Meteo
+    (Cricsheet empirical hit-rate + recency decay, Weibull survival, MC simulation, Open-Meteo
     ground weather, and breaking news) to surface 80%+ high-confidence picks & +EV value edges.
     """
+    cached_picks = _cache_get("api:home-top-picks", ttl_s=18.0)
+    if cached_picks is not None:
+        return cached_picks
+
     t0 = time.perf_counter()
     keys = _load_api_keys()
     serper_key = keys.get("serper_api_key", "")
@@ -1475,7 +1508,7 @@ async def get_home_top_picks() -> Dict[str, Any]:
             scoring_mult=scoring_mult,
             wicket_mult=0.5 * pitch_seam + 0.5 * weather_swing,
             team_a_strength=team_delta,
-            n_sims=5000,
+            n_sims=2500,
             seed=17,
         )
         teams_norm = _split_match_teams(match_title)
@@ -1792,23 +1825,26 @@ async def get_home_top_picks() -> Dict[str, Any]:
     )[:12]
 
     scan_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-    return {
-        "scan_ms": scan_ms,
-        "timestamp": utc_now_iso(),
-        "stats": {
-            "total_scanned": len(candidates),
-            "locks_count": len(locks_80_plus),
-            "strong_count": len(strong_picks),
-            "value_count": len(best_value_picks),
-            "official_matches": len([s for s in stake_cached if s.get("has_cached_offers")]) + len(captured) + len(pm_res.get("events", [])),
-            "live_cricket_count": len(espn_res.get("matches", [])) + len(cb_res.get("matches", [])),
+    return _cache_set(
+        "api:home-top-picks",
+        {
+            "scan_ms": scan_ms,
+            "timestamp": utc_now_iso(),
+            "stats": {
+                "total_scanned": len(candidates),
+                "locks_count": len(locks_80_plus),
+                "strong_count": len(strong_picks),
+                "value_count": len(best_value_picks),
+                "official_matches": len([s for s in stake_cached if s.get("has_cached_offers")]) + len(captured) + len(pm_res.get("events", [])),
+                "live_cricket_count": len(espn_res.get("matches", [])) + len(cb_res.get("matches", [])),
+            },
+            "locks_80_plus": locks_80_plus,
+            "strong_picks": strong_picks,
+            "best_value_picks": best_value_picks,
+            "headlines": headlines[:5],
+            "live_preview": (espn_res.get("matches", [])[:4] or cb_res.get("matches", [])[:4]),
         },
-        "locks_80_plus": locks_80_plus,
-        "strong_picks": strong_picks,
-        "best_value_picks": best_value_picks,
-        "headlines": headlines[:5],
-        "live_preview": (espn_res.get("matches", [])[:4] or cb_res.get("matches", [])[:4]),
-    }
+    )
 
 
 @app.get("/api/live-schedule")

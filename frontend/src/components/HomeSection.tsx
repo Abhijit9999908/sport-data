@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { apiGet } from "../api";
 import { AdSlot, AdUnitsConfig, SmartlinkBar } from "./AdSlot";
 import { DeepResearchTarget } from "./DeepResearchView";
@@ -61,18 +61,22 @@ export const HomeSection: React.FC<{
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<HomeFilter>("LOCKS_80");
+  const inFlightRef = useRef(false);
 
   const loadTopPicks = async (silent = false) => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     if (!silent) setLoading(true);
     setError(null);
     try {
       const res = await apiGet<any>("/api/home-top-picks");
-      setData(res);
+      if (res) setData(res);
     } catch (err: any) {
       if (!silent || !data) {
         setError(err?.message || "Failed to load top picks.");
       }
     } finally {
+      inFlightRef.current = false;
       if (!silent) setLoading(false);
     }
   };
@@ -139,7 +143,7 @@ export const HomeSection: React.FC<{
     );
   }
 
-  if (!data && loading) {
+  if (!data) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px" }}>
@@ -156,9 +160,9 @@ export const HomeSection: React.FC<{
     );
   }
 
-  const locks: any[] = data.locks_80_plus || [];
-  const valuePicks: any[] = data.best_value_picks || [];
-  const strongPicks: any[] = data.strong_picks || [];
+  const locks: any[] = data?.locks_80_plus || [];
+  const valuePicks: any[] = data?.best_value_picks || [];
+  const strongPicks: any[] = data?.strong_picks || [];
 
   const shownPicks =
     filter === "LOCKS_80"

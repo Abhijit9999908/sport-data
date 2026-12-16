@@ -64,13 +64,17 @@ function loadScriptSequentially(parent: HTMLElement, oldScript: HTMLScriptElemen
       };
       fresh.onload = done;
       fresh.onerror = done;
-      setTimeout(done, 4000);
+      setTimeout(done, 1500);
       parent.appendChild(fresh);
     } else {
       parent.appendChild(fresh);
       resolve();
     }
   });
+}
+
+function hasScriptWithSrc(src: string): boolean {
+  return Array.from(document.querySelectorAll("script[src]")).some((el) => el.getAttribute("src") === src);
 }
 
 async function mountExecutableHtml(
@@ -103,7 +107,7 @@ async function mountExecutableHtml(
 
   for (const sc of scripts) {
     const src = sc.getAttribute("src");
-    if (skipExistingSrc && src && document.querySelector(`script[src="${src}"]`)) {
+    if (skipExistingSrc && src && hasScriptWithSrc(src)) {
       continue;
     }
     await loadScriptSequentially(container, sc);
@@ -223,10 +227,15 @@ export const AdSlot: React.FC<{
     if (!activeHtml || !containerRef.current) return;
     const el = containerRef.current;
     let cancelled = false;
-    enqueueAdTask(async () => {
-      if (cancelled) return;
-      await mountExecutableHtml(el, activeHtml, false);
-    });
+    const usesAtOptions = /\batOptions\b/i.test(activeHtml);
+    if (usesAtOptions) {
+      enqueueAdTask(async () => {
+        if (cancelled) return;
+        await mountExecutableHtml(el, activeHtml, false);
+      });
+    } else {
+      mountExecutableHtml(el, activeHtml, false).catch(() => {});
+    }
     return () => {
       cancelled = true;
       el.innerHTML = "";
@@ -265,7 +274,7 @@ export const AdSlot: React.FC<{
         ref={containerRef}
         style={{
           width: "100%",
-          minHeight: `${Math.min(dims.height, 90)}px`,
+          minHeight: `${Math.min(dims.height, 250)}px`,
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
