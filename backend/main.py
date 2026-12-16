@@ -660,6 +660,8 @@ def _merge_non_empty_ads(target: Dict[str, Any], incoming: Dict[str, Any]) -> No
         if k == "enabled":
             target[k] = bool(v)
         elif isinstance(v, str) and v.strip():
+            if k in ("head_verification_html", "global_scripts_html") and "data-cfasync=" in v and "defer" not in v:
+                v = v.replace("<script ", "<script defer ", 1)
             target[k] = v
 
 
