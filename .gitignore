@@ -1,0 +1,20 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Frontend Dependencies (built inside Docker/Render; dist/ can be rebuilt)
+frontend/node_modules/
+frontend/dist/
+
+# Large Cricsheet raw archives (edgepulse.db pre-indexes 350 players & 171 matches)
+data/cricsheet/
+data/stake_cache/_rate_cooldown.json
+data/stake_cache/extension_captured_matches.json
+
+# Secrets & Logs
+.env
+*.log
+*.tmp

@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+frontend/node_modules
+frontend/dist
+data/cricsheet
+data/stake_cache/_rate_cooldown.json
+data/stake_cache/extension_captured_matches.json
+.env
+*.log

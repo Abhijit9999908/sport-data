@@ -1,0 +1,712 @@
+{
+  "data": {
+    "id": "1797283800000-central-stags-auckland-aces",
+    "path": "/sports/cricket/new-zealand/plunket-shield/1797283800000-central-stags-auckland-aces",
+    "name": "Central Stags - Auckland Aces",
+    "type": "match",
+    "status": "upcoming",
+    "startsAt": "2026-12-14T21:30:00.000Z",
+    "endsAt": null,
+    "props": false,
+    "competitors": [
+      {
+        "name": "Central Stags",
+        "role": "home"
+      },
+      {
+        "name": "Auckland Aces",
+        "role": "away"
+      }
+    ],
+    "offers": [
+      {
+        "name": "Draw No Bet",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Central Stags",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": null,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/11/none/4"
+          },
+          {
+            "name": "Auckland Aces",
+            "decimalOdds": 2.25,
+            "available": true,
+            "line": null,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/11/none/5"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Cassidy, Sam James Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 19.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 19.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/e2ce7f68ecec/12"
+          },
+          {
+            "name": "Under 19.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 19.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/e2ce7f68ecec/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Bettelheim, Taylor Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 21.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 21.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/878d53de4b11/12"
+          },
+          {
+            "name": "Under 21.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 21.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/878d53de4b11/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Watson, Luke Douglas Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 22.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 22.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/f309f1b88fa8/12"
+          },
+          {
+            "name": "Under 22.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 22.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/f309f1b88fa8/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Solia, Sean Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/f821c8d740f1/12"
+          },
+          {
+            "name": "Under 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/f821c8d740f1/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Phillips, Dale Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/85bc1b63fc05/12"
+          },
+          {
+            "name": "Under 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/85bc1b63fc05/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Max O'Dowd Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/513d7622a0c4/12"
+          },
+          {
+            "name": "Under 23.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 23.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/513d7622a0c4/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Stackpole, Lachlan Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 25.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 25.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/8d1e1d8d89a0/12"
+          },
+          {
+            "name": "Under 25.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 25.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/8d1e1d8d89a0/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Jacobs, Bevon Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 28.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 28.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/24d83b2c626a/12"
+          },
+          {
+            "name": "Under 28.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 28.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/24d83b2c626a/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Cleaver, Dane Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 31.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 31.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/23887729a8b8/12"
+          },
+          {
+            "name": "Under 31.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 31.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/23887729a8b8/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Schmulian, BD Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 32.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 32.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/51ec84c76d50/12"
+          },
+          {
+            "name": "Under 32.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 32.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/51ec84c76d50/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Heaphy, Curtis Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 33.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 33.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/fb6847d2321d/12"
+          },
+          {
+            "name": "Under 33.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 33.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/fb6847d2321d/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings - Bruce, Tom Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 34.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 34.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/4375c201afe2/12"
+          },
+          {
+            "name": "Under 34.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 34.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/638/4375c201afe2/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 1 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.65,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/20724bad02df/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.2,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/20724bad02df/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 2.05,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/e145f83b1051/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.7,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/e145f83b1051/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 2 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/b602a4c13836/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/b602a4c13836/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 2,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/075386543fe9/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.75,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/075386543fe9/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 3 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.55,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/c9839331e602/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.35,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/c9839331e602/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.95,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/18b657b89e51/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.8,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/18b657b89e51/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 4 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/79f4485d7fb4/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/79f4485d7fb4/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/cbb0a8d4081b/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.57,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/cbb0a8d4081b/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 5 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/9ba83a1efe81/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/9ba83a1efe81/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/15f703524a90/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.57,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/15f703524a90/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 6 - Central Stags Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/2416bcb3ba2c/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/2416bcb3ba2c/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/638f550cfd29/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.57,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/356/638f550cfd29/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 1 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/20724bad02df/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/20724bad02df/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 2,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/e145f83b1051/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.75,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/e145f83b1051/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 2 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.57,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/b602a4c13836/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/b602a4c13836/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 2,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/075386543fe9/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.75,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/075386543fe9/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 3 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 1.5",
+            "decimalOdds": 1.57,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/c9839331e602/12"
+          },
+          {
+            "name": "Under 1.5",
+            "decimalOdds": 2.3,
+            "available": true,
+            "line": 1.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/c9839331e602/13"
+          },
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 2,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/18b657b89e51/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.75,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/18b657b89e51/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 4 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/79f4485d7fb4/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/79f4485d7fb4/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.25,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/cbb0a8d4081b/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/cbb0a8d4081b/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 5 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/9ba83a1efe81/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/9ba83a1efe81/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.25,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/15f703524a90/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/15f703524a90/13"
+          }
+        ]
+      },
+      {
+        "name": "1st Innings Over 6 - Auckland Aces Total",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Over 2.5",
+            "decimalOdds": 1.9,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/2416bcb3ba2c/12"
+          },
+          {
+            "name": "Under 2.5",
+            "decimalOdds": 1.85,
+            "available": true,
+            "line": 2.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/2416bcb3ba2c/13"
+          },
+          {
+            "name": "Over 3.5",
+            "decimalOdds": 2.25,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/638f550cfd29/12"
+          },
+          {
+            "name": "Under 3.5",
+            "decimalOdds": 1.6,
+            "available": true,
+            "line": 3.5,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/357/638f550cfd29/13"
+          }
+        ]
+      },
+      {
+        "name": "Team with Top Batter",
+        "status": "open",
+        "selections": [
+          {
+            "name": "Central Stags",
+            "decimalOdds": 1.52,
+            "available": true,
+            "line": null,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/698/560ab7178d87/4"
+          },
+          {
+            "name": "Auckland Aces",
+            "decimalOdds": 2.35,
+            "available": true,
+            "line": null,
+            "id": "gid://stake/sportsbook/selection/v2/1797283800000-central-stags-auckland-aces/betradar/sr:match:75414556/698/560ab7178d87/5"
+          }
+        ]
+      }
+    ]
+  }
+}
