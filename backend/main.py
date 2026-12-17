@@ -548,6 +548,7 @@ class AdUnitsUpdateRequest(BaseModel):
     sidebar_banner_html: str = ""
     in_feed_native_html: str = ""
     mid_content_banner_html: str = ""
+    mid_content_secondary_html: str = ""
     bottom_banner_desktop_html: str = ""
     bottom_banner_mobile_html: str = ""
     smartlink_url: str = ""
@@ -613,6 +614,18 @@ DEFAULT_AD_UNITS: Dict[str, Any] = {
         "  };\n"
         "</script>\n"
         '<script data-cfasync="false" src="https://czernik.org/22/e71cf09d8fb9f56445e7be61dd9763f5"></script>'
+    ),
+    "mid_content_secondary_html": (
+        "<script>\n"
+        "  atOptions = {\n"
+        "    'key' : '7d5c2820e7fa75199b9036769e0635c3',\n"
+        "    'format' : 'iframe',\n"
+        "    'height' : 300,\n"
+        "    'width' : 160,\n"
+        "    'params' : {}\n"
+        "  };\n"
+        "</script>\n"
+        '<script data-cfasync="false" src="https://czernik.org/22/7d5c2820e7fa75199b9036769e0635c3"></script>'
     ),
     "bottom_banner_desktop_html": (
         "<script>\n"

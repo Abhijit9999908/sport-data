@@ -10,6 +10,7 @@ export interface AdUnitsConfig {
   sidebar_banner_html: string;
   in_feed_native_html: string;
   mid_content_banner_html: string;
+  mid_content_secondary_html?: string;
   bottom_banner_desktop_html: string;
   bottom_banner_mobile_html: string;
   smartlink_url: string;

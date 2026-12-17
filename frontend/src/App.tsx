@@ -328,13 +328,20 @@ export function App() {
                 onBack={() => setResearchTarget(null)}
                 onSignalSaved={() => loadData(true)}
               />
-              <div style={{ marginTop: "16px" }}>
+              <div style={{ marginTop: "16px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
                 <AdSlot
                   enabled={Boolean(adsConfig?.enabled)}
                   desktopHtml={adsConfig?.mid_content_banner_html}
                   fallbackWidth={300}
                   fallbackHeight={250}
                   label="Sponsored"
+                />
+                <AdSlot
+                  enabled={Boolean(adsConfig?.enabled)}
+                  desktopHtml={adsConfig?.mid_content_secondary_html}
+                  fallbackWidth={160}
+                  fallbackHeight={300}
+                  label="Partner"
                 />
               </div>
             </>
@@ -503,13 +510,22 @@ export function App() {
                     url={adsConfig?.smartlink_url}
                     label={adsConfig?.smartlink_label}
                   />
-                  <AdSlot
-                    enabled={Boolean(adsConfig?.enabled)}
-                    desktopHtml={adsConfig?.mid_content_banner_html || adsConfig?.in_feed_native_html}
-                    fallbackWidth={300}
-                    fallbackHeight={250}
-                    label="Sponsored"
-                  />
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
+                    <AdSlot
+                      enabled={Boolean(adsConfig?.enabled)}
+                      desktopHtml={adsConfig?.mid_content_banner_html || adsConfig?.in_feed_native_html}
+                      fallbackWidth={300}
+                      fallbackHeight={250}
+                      label="Sponsored"
+                    />
+                    <AdSlot
+                      enabled={Boolean(adsConfig?.enabled)}
+                      desktopHtml={adsConfig?.mid_content_secondary_html}
+                      fallbackWidth={160}
+                      fallbackHeight={300}
+                      label="Partner"
+                    />
+                  </div>
                 </div>
               )}
             </>
