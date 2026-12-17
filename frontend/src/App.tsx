@@ -20,6 +20,7 @@ import { MatchExplorer } from "./components/MatchExplorer";
 import { AdSlot, AdUnitsConfig, GlobalAdScriptsInjector, SmartlinkBar } from "./components/AdSlot";
 import {
   Activity,
+  ArrowRight,
   Award,
   BarChart3,
   CalendarClock,
@@ -31,13 +32,14 @@ import {
   Home,
   Radio,
   RefreshCw,
+  ShieldCheck,
   Trophy,
   Wifi,
   XCircle,
   Zap,
 } from "lucide-react";
 
-type TabId = "home" | "matches" | "dashboard" | "check" | "predictor" | "replay" | "connections";
+type TabId = "home" | "picks" | "matches" | "dashboard" | "check" | "predictor" | "replay" | "connections";
 
 export function App() {
   const shellRef = useRef<HTMLDivElement | null>(null);
@@ -153,7 +155,8 @@ export function App() {
   };
 
   const navItems: Array<{ id: TabId; title: string; subtitle: string; icon: React.ReactNode }> = [
-    { id: "home", title: "Home", subtitle: "80%+ & top value picks", icon: <Home size={17} strokeWidth={2.2} /> },
+    { id: "home", title: "Home", subtitle: "Clean live showcase", icon: <Home size={17} strokeWidth={2.2} /> },
+    { id: "picks", title: "Top Picks", subtitle: "80%+ & top value bets", icon: <ShieldCheck size={17} strokeWidth={2.2} /> },
     { id: "matches", title: "Live & Upcoming", subtitle: "All matches & markets", icon: <Trophy size={17} strokeWidth={2.2} /> },
     { id: "dashboard", title: "Overview", subtitle: "KPIs, Polymarket & log", icon: <BarChart3 size={17} strokeWidth={2.2} /> },
     { id: "check", title: "Check Any Bet", subtitle: "Custom Stake lookup", icon: <Crosshair size={17} strokeWidth={2.2} /> },
@@ -163,7 +166,8 @@ export function App() {
   ];
 
   const headings: Record<TabId, [string, string]> = {
-    home: ["Sport Data", "Home & Top Picks"],
+    home: ["Sport Data", "Live"],
+    picks: ["Top Value", "Picks"],
     matches: ["Live & Upcoming", "Matches"],
     dashboard: ["Cricket Quant", "Overview"],
     check: ["Check Any", "Bet Now"],
@@ -332,7 +336,13 @@ export function App() {
             <>
               <DeepResearchView
                 target={researchTarget.target}
-                backLabel={researchTarget.returnTab === "home" ? "Back to Home" : "Back to Markets"}
+                backLabel={
+                  researchTarget.returnTab === "picks"
+                    ? "Back to Top Picks"
+                    : researchTarget.returnTab === "home"
+                    ? "Back to Home"
+                    : "Back to Markets"
+                }
                 onBack={() => setResearchTarget(null)}
                 onSignalSaved={() => loadData(true)}
               />
@@ -356,10 +366,80 @@ export function App() {
           ) : (
             <>
               {tab === "home" && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                  <div
+                    className="glass-card"
+                    style={{
+                      padding: "12px 16px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      flexWrap: "wrap",
+                      gap: "10px",
+                    }}
+                  >
+                    <div style={{ fontSize: "13px", fontWeight: 600, color: "#a1a1aa" }}>
+                      Live Cricket Analytics &amp; Featured Partners
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                      <button
+                        className="obs-btn"
+                        style={{ padding: "6px 12px", fontSize: "12px" }}
+                        onClick={() => switchTab("picks")}
+                      >
+                        <ShieldCheck size={13} color="#34d399" />
+                        <span>Top Picks</span>
+                        <ArrowRight size={12} />
+                      </button>
+                      <button
+                        className="obs-btn"
+                        style={{ padding: "6px 12px", fontSize: "12px" }}
+                        onClick={() => switchTab("matches")}
+                      >
+                        <Trophy size={13} color="#fbbf24" />
+                        <span>Live Matches</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <AdSlot
+                    enabled={Boolean(adsConfig?.enabled)}
+                    desktopHtml={adsConfig?.in_feed_native_html}
+                    fallbackWidth={728}
+                    fallbackHeight={180}
+                    label="Sponsored"
+                  />
+
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
+                    <AdSlot
+                      enabled={Boolean(adsConfig?.enabled)}
+                      desktopHtml={adsConfig?.mid_content_banner_html}
+                      fallbackWidth={300}
+                      fallbackHeight={250}
+                      label="Sponsored"
+                    />
+                    <AdSlot
+                      enabled={Boolean(adsConfig?.enabled)}
+                      desktopHtml={adsConfig?.mid_content_secondary_html}
+                      fallbackWidth={160}
+                      fallbackHeight={300}
+                      label="Partner"
+                    />
+                  </div>
+
+                  <SmartlinkBar
+                    enabled={Boolean(adsConfig?.enabled)}
+                    url={adsConfig?.smartlink_url}
+                    label={adsConfig?.smartlink_label}
+                  />
+                </div>
+              )}
+
+              {tab === "picks" && (
                 <HomeSection
                   refreshSignal={refreshSignal}
                   adsConfig={adsConfig}
-                  onOpenResearch={(target) => openResearch(target, "home")}
+                  onOpenResearch={(target) => openResearch(target, "picks")}
                   onOpenMatches={() => switchTab("matches")}
                 />
               )}
@@ -511,7 +591,7 @@ export function App() {
                 />
               )}
 
-              {tab !== "home" && tab !== "connections" && (
+              {tab !== "home" && tab !== "picks" && tab !== "connections" && (
                 <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "12px" }}>
                   <SmartlinkBar
                     enabled={Boolean(adsConfig?.enabled)}
