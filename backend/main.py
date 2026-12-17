@@ -2339,11 +2339,21 @@ if DIST_DIR.exists():
             return FileResponse(str(target))
         html = (DIST_DIR / "index.html").read_text(encoding="utf-8")
         cfg = _load_ad_units()
+        safe_ads_json = json.dumps(cfg).replace("</", "<\\/")
+        ads_bootstrap = f"<script>window.__INITIAL_ADS__ = {safe_ads_json};</script>"
         if cfg.get("enabled"):
+            script_srcs = re.findall(r'src=["\'](https://[^"\']+)["\']', "\n".join(str(v) for v in cfg.values() if isinstance(v, str)))
+            preload_links = "\n".join(
+                f'<link rel="preload" as="script" href="{src}" />' for src in dict.fromkeys(script_srcs)
+            )
             head_inject = str(cfg.get("head_verification_html") or "").strip()
             body_inject = str(cfg.get("global_scripts_html") or "").strip()
-            if head_inject:
-                html = html.replace("<!-- HEAD_AD_VERIFICATION -->", head_inject)
+            html = html.replace(
+                "<!-- HEAD_AD_VERIFICATION -->",
+                f"{preload_links}\n{ads_bootstrap}\n{head_inject}".strip(),
+            )
             if body_inject:
                 html = html.replace("<!-- BODY_AD_GLOBAL -->", body_inject)
+        else:
+            html = html.replace("<!-- HEAD_AD_VERIFICATION -->", ads_bootstrap)
         return HTMLResponse(content=html)

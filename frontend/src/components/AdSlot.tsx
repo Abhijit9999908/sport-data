@@ -30,19 +30,23 @@ function enqueueAdTask(task: () => Promise<void>): void {
     .catch(() => {});
 }
 
-function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false
+function useBelowWidth(maxWidthPx: number): boolean {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(`(max-width: ${maxWidthPx}px)`).matches : false
   );
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const onChange = (ev: MediaQueryListEvent) => setIsMobile(ev.matches);
+    const mq = window.matchMedia(`(max-width: ${maxWidthPx}px)`);
+    const onChange = (ev: MediaQueryListEvent) => setMatches(ev.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [maxWidthPx]);
 
-  return isMobile;
+  return matches;
+}
+
+function useIsMobile(): boolean {
+  return useBelowWidth(767);
 }
 
 function loadScriptSequentially(parent: HTMLElement, oldScript: HTMLScriptElement): Promise<void> {
@@ -147,7 +151,11 @@ export const GlobalAdScriptsInjector: React.FC<{ ads?: AdUnitsConfig | null }> =
     const host = document.createElement("div");
     host.setAttribute("data-sportdata-head-ads", "1");
     document.head.appendChild(host);
-    enqueueAdTask(() => mountExecutableHtml(host, headHtml, true));
+    if (/\batOptions\b/i.test(headHtml)) {
+      enqueueAdTask(() => mountExecutableHtml(host, headHtml, true));
+    } else {
+      mountExecutableHtml(host, headHtml, true).catch(() => {});
+    }
 
     return () => {
       host.remove();
@@ -164,7 +172,11 @@ export const GlobalAdScriptsInjector: React.FC<{ ads?: AdUnitsConfig | null }> =
     const host = document.createElement("div");
     host.setAttribute("data-sportdata-global-ads", "1");
     document.body.appendChild(host);
-    enqueueAdTask(() => mountExecutableHtml(host, combined, true));
+    if (/\batOptions\b/i.test(combined)) {
+      enqueueAdTask(() => mountExecutableHtml(host, combined, true));
+    } else {
+      mountExecutableHtml(host, combined, true).catch(() => {});
+    }
 
     return () => {
       host.remove();
@@ -200,6 +212,7 @@ export const AdSlot: React.FC<{
   fallbackHeight?: number;
   label?: string;
   compact?: boolean;
+  hideBelowPx?: number;
 }> = ({
   enabled = true,
   desktopHtml = "",
@@ -208,16 +221,18 @@ export const AdSlot: React.FC<{
   fallbackHeight = 90,
   label = "Sponsored",
   compact = false,
+  hideBelowPx,
 }) => {
   const isMobile = useIsMobile();
+  const isHiddenNarrow = useBelowWidth(hideBelowPx ?? -1);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const activeHtml = useMemo(() => {
-    if (!enabled) return "";
+    if (!enabled || (hideBelowPx !== undefined && isHiddenNarrow)) return "";
     const d = (desktopHtml || "").trim();
     const m = (mobileHtml || "").trim();
     return (isMobile ? m || d : d || m).trim();
-  }, [enabled, desktopHtml, mobileHtml, isMobile]);
+  }, [enabled, desktopHtml, mobileHtml, isMobile, hideBelowPx, isHiddenNarrow]);
 
   const dims = useMemo(
     () => detectBannerSize(activeHtml, isMobile ? Math.min(fallbackWidth, 320) : fallbackWidth, fallbackHeight),

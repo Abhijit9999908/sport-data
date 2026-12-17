@@ -50,7 +50,12 @@ export function App() {
   const [refreshing, setRefreshing] = useState(false);
   const [refreshSignal, setRefreshSignal] = useState(0);
   const [lastSyncTime, setLastSyncTime] = useState<string>("");
-  const [adsConfig, setAdsConfig] = useState<AdUnitsConfig | null>(null);
+  const [adsConfig, setAdsConfig] = useState<AdUnitsConfig | null>(() => {
+    if (typeof window !== "undefined" && (window as any).__INITIAL_ADS__) {
+      return (window as any).__INITIAL_ADS__ as AdUnitsConfig;
+    }
+    return null;
+  });
   const [researchTarget, setResearchTarget] = useState<{
     target: DeepResearchTarget;
     returnTab: TabId;
@@ -81,7 +86,9 @@ export function App() {
 
   useEffect(() => {
     loadData(false);
-    loadAds();
+    if (!(typeof window !== "undefined" && (window as any).__INITIAL_ADS__)) {
+      loadAds();
+    }
   }, []);
 
   useEffect(() => {
@@ -239,6 +246,7 @@ export function App() {
             fallbackHeight={600}
             label="Partner"
             compact
+            hideBelowPx={820}
           />
           <div className="glass-card-tight" style={{ padding: "13px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px" }}>

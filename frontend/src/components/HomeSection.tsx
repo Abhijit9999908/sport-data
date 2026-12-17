@@ -143,22 +143,38 @@ export const HomeSection: React.FC<{
     );
   }
 
-  if (!data) {
-    return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px" }}>
-          {[0, 1, 2, 3].map((idx) => (
-            <div key={idx} className="skeleton-box" style={{ height: "68px" }} />
-          ))}
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "14px" }}>
-          {[0, 1, 2, 3, 4, 5].map((idx) => (
-            <div key={idx} className="skeleton-box" style={{ height: "238px" }} />
-          ))}
-        </div>
+  const midAdsStrip = (
+    <>
+      <SmartlinkBar
+        enabled={Boolean(adsConfig?.enabled)}
+        url={adsConfig?.smartlink_url}
+        label={adsConfig?.smartlink_label}
+      />
+      <AdSlot
+        enabled={Boolean(adsConfig?.enabled)}
+        desktopHtml={adsConfig?.in_feed_native_html}
+        fallbackWidth={728}
+        fallbackHeight={180}
+        label="Sponsored"
+      />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
+        <AdSlot
+          enabled={Boolean(adsConfig?.enabled)}
+          desktopHtml={adsConfig?.mid_content_banner_html}
+          fallbackWidth={300}
+          fallbackHeight={250}
+          label="Sponsored"
+        />
+        <AdSlot
+          enabled={Boolean(adsConfig?.enabled)}
+          desktopHtml={adsConfig?.mid_content_secondary_html}
+          fallbackWidth={160}
+          fallbackHeight={300}
+          label="Partner"
+        />
       </div>
-    );
-  }
+    </>
+  );
 
   const locks: any[] = data?.locks_80_plus || [];
   const valuePicks: any[] = data?.best_value_picks || [];
@@ -177,6 +193,21 @@ export const HomeSection: React.FC<{
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+      {!data ? (
+        <div key="home-picks-region" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "12px" }}>
+            {[0, 1, 2, 3].map((idx) => (
+              <div key={idx} className="skeleton-box" style={{ height: "68px" }} />
+            ))}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: "14px" }}>
+            {[0, 1, 2, 3, 4, 5].map((idx) => (
+              <div key={idx} className="skeleton-box" style={{ height: "238px" }} />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div key="home-picks-region" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       {/* Slim Horizontal KPI Strip — puts pick cards cleanly above the fold */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(215px, 1fr))", gap: "12px" }}>
         <div className="glass-card" style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
@@ -430,22 +461,14 @@ export const HomeSection: React.FC<{
           })}
         </div>
       )}
+        </div>
+      )}
 
-      {/* In-Feed Partner Smartlink & Native Ad Unit */}
-      <SmartlinkBar
-        enabled={Boolean(adsConfig?.enabled)}
-        url={adsConfig?.smartlink_url}
-        label={adsConfig?.smartlink_label}
-      />
-      <AdSlot
-        enabled={Boolean(adsConfig?.enabled)}
-        desktopHtml={adsConfig?.in_feed_native_html}
-        fallbackWidth={728}
-        fallbackHeight={180}
-        label="Sponsored"
-      />
+      {/* Stable mid-page ads mount immediately without remounting when picks finish loading */}
+      {midAdsStrip}
 
       {/* Live Fixtures & News Bottom Section */}
+      {data && (
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "14px" }}>
         <div className="glass-card" style={{ padding: "16px 18px" }}>
           <div style={{ fontSize: "14.5px", fontWeight: 800, color: "#ffffff", marginBottom: "10px", display: "flex", alignItems: "center", gap: "8px" }}>
@@ -494,24 +517,7 @@ export const HomeSection: React.FC<{
           </div>
         </div>
       </div>
-
-      {/* Mid-Page Display Banners (300x250 + 160x300) */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
-        <AdSlot
-          enabled={Boolean(adsConfig?.enabled)}
-          desktopHtml={adsConfig?.mid_content_banner_html}
-          fallbackWidth={300}
-          fallbackHeight={250}
-          label="Sponsored"
-        />
-        <AdSlot
-          enabled={Boolean(adsConfig?.enabled)}
-          desktopHtml={adsConfig?.mid_content_secondary_html}
-          fallbackWidth={160}
-          fallbackHeight={300}
-          label="Partner"
-        />
-      </div>
+      )}
     </div>
   );
 };
