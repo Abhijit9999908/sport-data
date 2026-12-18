@@ -86,7 +86,7 @@ export const HomeSection: React.FC<{
   }, [refreshSignal]);
 
   useEffect(() => {
-    const id = window.setInterval(() => loadTopPicks(true), 12000);
+    const id = window.setInterval(() => loadTopPicks(true), 30000);
     return () => window.clearInterval(id);
   }, []);
 
