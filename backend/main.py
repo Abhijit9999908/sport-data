@@ -689,97 +689,97 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
 
 DEFAULT_AD_UNITS: Dict[str, Any] = {
     "enabled": True,
-    "head_verification_html": '<script defer data-cfasync="false" src="https://capitalhospitals.org/1/e4ba51acbd55e51324a8a693a51161fa"></script>',
-    "global_scripts_html": '<script defer data-cfasync="false" src="https://czernik.org/14/ecb8dd1129b60bddf2b495989586c520"></script>',
+    "head_verification_html": '<script defer data-cfasync="false" src="https://capitalhospitals.org/1/70a395506071479e70da4a7001cb8103"></script>',
+    "global_scripts_html": '<script defer data-cfasync="false" src="https://czernik.org/14/2b93d97729b9cb8996e1308204c44c5c"></script>',
     "top_banner_desktop_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : 'a8324dea9e0c155f424e3c6535267493',\n"
+        "    'key' : '0e614389fdec2be1794857467d67f4e0',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 90,\n"
         "    'width' : 728,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/a8324dea9e0c155f424e3c6535267493"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/0e614389fdec2be1794857467d67f4e0"></script>'
     ),
     "top_banner_mobile_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : 'bbea989faea8026c1957f9d8cfa38411',\n"
+        "    'key' : '31077168d632cfee4c793b59b457e1de',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 50,\n"
         "    'width' : 320,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/bbea989faea8026c1957f9d8cfa38411"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/31077168d632cfee4c793b59b457e1de"></script>'
     ),
     "sidebar_banner_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : '0fa734d8561b23a16d5fe7a337d63054',\n"
+        "    'key' : '11ee1c7ffa55d35cf2181893c16584c4',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 600,\n"
         "    'width' : 160,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/0fa734d8561b23a16d5fe7a337d63054"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/11ee1c7ffa55d35cf2181893c16584c4"></script>'
     ),
     "in_feed_native_html": (
-        '<div id="container-b4c95fd6ab85e9592fcc91b6c9c717f7"></div>\n'
-        '<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b4c95fd6ab85e9592fcc91b6c9c717f7"></script>'
+        '<div id="container-73e8d54fca787c16aef4bf42b1d0dd8b"></div>\n'
+        '<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/73e8d54fca787c16aef4bf42b1d0dd8b"></script>'
     ),
     "mid_content_banner_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : 'e71cf09d8fb9f56445e7be61dd9763f5',\n"
+        "    'key' : 'be1f16c91eb2c6d1e4c57c2c35770cec',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 250,\n"
         "    'width' : 300,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/e71cf09d8fb9f56445e7be61dd9763f5"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/be1f16c91eb2c6d1e4c57c2c35770cec"></script>'
     ),
     "mid_content_secondary_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : '7d5c2820e7fa75199b9036769e0635c3',\n"
+        "    'key' : '46ae6c48b0a4898f3070cd6080d010a6',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 300,\n"
         "    'width' : 160,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/7d5c2820e7fa75199b9036769e0635c3"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/46ae6c48b0a4898f3070cd6080d010a6"></script>'
     ),
     "bottom_banner_desktop_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : '2794f161f7be0ecf647570fb2bfad804',\n"
+        "    'key' : 'b33e9cccf96146f7a9e188dcad57a7d0',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 60,\n"
         "    'width' : 468,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/2794f161f7be0ecf647570fb2bfad804"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/b33e9cccf96146f7a9e188dcad57a7d0"></script>'
     ),
     "bottom_banner_mobile_html": (
         "<script>\n"
         "  atOptions = {\n"
-        "    'key' : 'bbea989faea8026c1957f9d8cfa38411',\n"
+        "    'key' : '31077168d632cfee4c793b59b457e1de',\n"
         "    'format' : 'iframe',\n"
         "    'height' : 50,\n"
         "    'width' : 320,\n"
         "    'params' : {}\n"
         "  };\n"
         "</script>\n"
-        '<script data-cfasync="false" src="https://czernik.org/22/bbea989faea8026c1957f9d8cfa38411"></script>'
+        '<script data-cfasync="false" src="https://czernik.org/22/31077168d632cfee4c793b59b457e1de"></script>'
     ),
-    "smartlink_url": "https://budgetezy.org/4/64de7d707bc5818c22f9c7de7739e9b4",
+    "smartlink_url": "https://budgetezy.org/4/b46a0e5531b82fdfe5834384db52fa21",
     "smartlink_label": "Featured Partner Sports Offer & Promotions",
     "custom_floating_html": "",
     "ads_txt_content": "",

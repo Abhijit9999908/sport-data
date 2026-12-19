@@ -411,7 +411,11 @@ def test_api_real_data_endpoints() -> None:
     assert pm["fair_probability"] >= 0.85
 
     # Universal ad-units API, /ads.txt, and /robots.txt verification
-    orig_ads = client.get("/api/ads").json()
+    from backend.core.database import get_conn
+
+    with get_conn() as conn:
+        prev_row = conn.execute("SELECT value FROM settings WHERE key='ad_units_config'").fetchone()
+        prev_val = prev_row["value"] if prev_row else None
     try:
         test_ads = {
             "enabled": True,
@@ -424,7 +428,14 @@ def test_api_real_data_endpoints() -> None:
         assert "Allow: /" in client.get("/robots.txt").text
         assert "adsterra-test" in client.get("/").text
     finally:
-        client.post("/api/ads", json=orig_ads)
+        with get_conn() as conn:
+            if prev_val is None:
+                conn.execute("DELETE FROM settings WHERE key='ad_units_config'")
+            else:
+                conn.execute(
+                    "INSERT INTO settings VALUES ('ad_units_config', ?, '') ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                    (prev_val,),
+                )
 
 
 
